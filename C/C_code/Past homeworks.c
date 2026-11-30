@@ -26,10 +26,14 @@ int main()//第三题
 	}
 	return 0;
 }
-int main()
+int main()//第四题
 {
 	int a,x,b;
 	scanf("%d %d %d",&a,&x,&b);
 	printf("%d",a*x+b);
 	return 0;
+}
+int main()
+{
+	
 }
