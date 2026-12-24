@@ -462,6 +462,79 @@ struct data{
     char name[30]; // account name
     double balance; // account balance
 };
+void saveArrayData(struct Staff staff[],int n){
+    FILE *cfPtr; // cfPtr = clients.txt file pointer
+    struct data d;
+
+    if((cfPtr = fopen("arrayData.dat","wb")) == NULL){  //write r read
+        puts("File could not be opened");
+    }
+    else{
+        for(int i=0;i<n;i++){
+            fwrite(&staff[i],sizeof(struct Staff),1,cfPtr));
+        }
+    }
+}
+void loadArrarData(struct Staff staff[],int n){
+    FILE *cfPtr; // cfPtr = clients.txt file pointer
+    struct data d;
+
+    if((cfPtr = fopen("arrayData.dat","rb")) == NULL){  //write r read
+        puts("File could not be opened");
+    }
+    else
+	{
+        for(int i=0;i<n;i++)
+		{
+            fread(&staff[i],sizeof(struct Staff),1,cfPtr));
+        }
+    }
+}
+void saveLinkedData(struct stuNode *head){
+    FILE *cfPtr; // cfPtr = clients.txt file pointer
+
+
+    if((cfPtr = fopen("arrayData.dat","wb")) == NULL){  //write r read
+        puts("File could not be opened");
+    }
+    else{
+        struct stuNode *temp;
+        temp = head;
+        while(temp != NULL){        
+            fwrite(temp,sizeof(struct Staff),1,cfPtr));
+            temp = temp->next;
+        }
+        fclose(cfPtr);
+    }
+}
+struct stuNode * loadLinkedData(){
+    FILE *cfPtr; // cfPtr = clients.txt file pointer
+    struct stuNode *temp;
+    struct stuNode *temp1;
+    struct stuNode *head=NULL;
+
+    if((cfPtr = fopen("arrayData.dat","rb")) == NULL){  //write r read
+        puts("File could not be opened");
+    }
+    else{
+        for(int i=0;i<n;i++){
+            fread(&staff[i],sizeof(struct Staff),1,cfPtr));
+        }
+        
+        while(!feof(cfPtr)){
+            temp = (struct stuNode *)malloc(sizeof(struct stuNode));
+             fread(temp,sizeof(struct Staff),1,cfPtr));
+             temp->next = NULL;
+             
+             if(head == NULL) head = temp;
+             if(temp1 != NULL) temp1->next = temp;
+             
+             temp1 = temp;             
+         }
+        fclose(cfPtr);
+    }
+    return head;
+}
 
 
 
